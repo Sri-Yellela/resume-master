@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { staleFiles, NAV, FOOTER, STAMP, PDF_PAGES } from "../scripts/site/buildSite.mjs";
-import { THEMES } from "../scripts/site/themes.mjs";
+import { ALL_THEMES } from "../scripts/site/themes.mjs";
 
 const read = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const CSS = read("public/site.css");
@@ -43,7 +43,7 @@ test("the white boxed stamp: white box, black 2.5 px border, tilted 2°, Barlow 
 
 test("ONE accent per theme, defined once — in the token source, not in any stylesheet", () => {
   // Moved on purpose (M20): the A68 "one accent the owner picks" is each theme's accent in public/tokens.css
-  assert.equal((TOKENS.match(/^\s*--accent:/gm) || []).length, Object.keys(THEMES).length);
+  assert.equal((TOKENS.match(/^\s*--accent:/gm) || []).length, Object.keys(ALL_THEMES).length);   // draft D197 #20 (47m): + the plate
   for (const f of ["public/site.css", "public/workspace/workspace.css", "public/editor/editor.css", "public/ats-panel.css", "public/assistant/tiny.css"]) {
     assert.doesNotMatch(read(f), /^\s*--accent:/m, `${f} defines no accent of its own`);
   }
@@ -59,10 +59,14 @@ test("⛔ no video anywhere; the A68 night sky is retired (M21)", () => {
   assert.doesNotMatch(CSS.replace(/\/\*[\s\S]*?\*\//g, ""), /sky\.svg|body::before|#00466e/);
 });
 
-// ⭐ A203 (3) (owner 11-13) → M20: draft's Dusk is the default theme; depth boxes and no capsules on any control.
-test("a203(3) + M20: Dusk dark is the default theme, from draft's values; every control a depth box", () => {
+// ⭐ A203 (3) (owner 11-13) → M20: draft's Dusk; depth boxes and no capsules on any control.
+// ⭐ draft D197 #20 M2 (47m, changed on purpose): the PLATE is the default theme now; Dusk dark keeps draft's values.
+test("a203(3) + M20: Dusk dark keeps draft's values (the plate is the default since D197 #20); every control a depth box", () => {
   for (const [k, v] of [["--accent", "#FBD3C4"], ["--bg", "#1B1B1B"], ["--card", "#262626"], ["--raise", "#2E2E2E"], ["--body", "#A3A3A3"]]) {
-    assert.match(TOKENS.slice(0, TOKENS.indexOf('[data-theme="dusk-light"]')), new RegExp(`${k}: ${v};`), `${k} is draft's Dusk ${v}`);
+    assert.match(TOKENS.slice(TOKENS.indexOf('[data-theme="dusk-dark"]'), TOKENS.indexOf('[data-theme="dusk-light"]')), new RegExp(`${k}: ${v};`), `${k} is draft's Dusk ${v}`);
+  }
+  for (const [k, v] of [["--accent", "#C2593A"], ["--bg", "#F4EFE9"], ["--card", "#FFFFFF"], ["--ink", "#1B1B1B"]]) {
+    assert.match(TOKENS.slice(0, TOKENS.indexOf('[data-theme="dusk-dark"]')), new RegExp(`${k}: ${v};`), `${k} is draft's plate ${v}`);
   }
   assert.match(CSS, /body \{[^}]*background: var\(--bg\);/, "the flat canvas");
   assert.match(CSS, /\.btn, \.tab, \.nav__menu summary \{\n[^}]*border-radius: 11px;[^}]*box-shadow: var\(--rest\)/);

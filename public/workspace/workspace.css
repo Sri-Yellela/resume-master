@@ -188,3 +188,18 @@ button, select, input { font: inherit; color: inherit; }
 .ws-atsfirst .ats-f input, .ws-atsfirst .ats-f textarea { font-size: 14px; }
 .ws-atsfirst .ats-form > .ws-b { justify-self: start; }
 @media (max-width: 820px) { .ws[data-ats="first"][data-state="empty"] .ws-atsfirst { padding: 24px 16px 64px; } .ws-atsfirst__t { font-size: 28px; } }
+
+/* ⭐ draft D197 Wave 2 #20 · M2 (draft 47m) · THE WORKSPACE IN THE PLATE (only while the plate theme is on): the controls are
+   plate boxes (an ink edge, a hard shadow), the active mode is the binder tab — white, its ink edge, region VI's shadow —
+   clay stays the ONE primary action (Done), and the document stays white paper on the canvas. Tokens only. */
+:root[data-theme="plate-light"] .ws-b { border: var(--pl-border); background: var(--card); border-radius: 10px; }
+:root[data-theme="plate-light"] .ws-b:hover:not(:disabled), :root[data-theme="plate-light"] .ws-b:focus-visible { transform: translate(-1px, -1px); border-color: var(--pl-ink); color: var(--ink); }
+:root[data-theme="plate-light"] .ws-b:active:not(:disabled) { transform: translate(2px, 2px); }
+:root[data-theme="plate-light"] .ws-b[aria-pressed="true"] { border-color: var(--pl-ink); color: var(--ink); box-shadow: var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .ws-b.ws-p { background: var(--accent); color: var(--on-accent); border-color: var(--pl-ink); }
+:root[data-theme="plate-light"] .ws-b:disabled { opacity: 1; border-style: dashed; color: var(--muted); box-shadow: none; }
+:root[data-theme="plate-light"] .ws-mode[aria-selected="true"] { border: var(--pl-border); border-bottom: 0; box-shadow: var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .ws-tools { border-top: var(--pl-border); border-bottom: var(--pl-border); }
+:root[data-theme="plate-light"] .ws-ptab[aria-selected="true"] { background: var(--card); border: var(--pl-border); box-shadow: var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .ws-sel, :root[data-theme="plate-light"] .ws-in { border: var(--pl-border); background: var(--card); }
+:root[data-theme="plate-light"] .ws-menu, :root[data-theme="plate-light"] .ws-hist { border: var(--pl-border); box-shadow: var(--shadow-lg); }

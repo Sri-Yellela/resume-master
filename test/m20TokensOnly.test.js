@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { THEMES, renderTokens, renderThemeScript } from "../scripts/site/themes.mjs";
+import { THEMES, ALL_THEMES, DEFAULT_THEME, renderTokens, renderThemeScript } from "../scripts/site/themes.mjs";
 
 const read = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const noComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -18,7 +18,11 @@ test("m20OneTokenSource: draft's four themes, the same keys in each, generated i
   for (const [n, t] of Object.entries(THEMES)) assert.deepEqual(Object.keys(t).sort(), keys, `${n} has every token`);
   assert.equal(read("public/tokens.css"), renderTokens());
   assert.equal(read("public/theme.js"), renderThemeScript());
-  for (const n of ["dusk-light", "plain-dark", "plain-light"]) assert.match(read("public/tokens.css"), new RegExp(`:root\\[data-theme="${n}"\\] \\{`));
+  for (const n of ["dusk-dark", "dusk-light", "plain-dark", "plain-light"]) assert.match(read("public/tokens.css"), new RegExp(`:root\\[data-theme="${n}"\\] \\{`));
+  // ⭐ draft D197 #20 M2 (47m): the plate is a fifth theme (the default) with the same keys
+  assert.equal(DEFAULT_THEME, "plate-light");
+  assert.deepEqual(Object.keys(ALL_THEMES["plate-light"]).sort(), keys, "the plate has every token");
+  assert.match(read("public/tokens.css"), /:root, :root\[data-theme="plate-light"\] \{/);
   // the rm-editor/1 names draft already sends the embedded editor
   for (const k of ["bg", "card", "raise", "raise2", "line", "ink", "body", "muted", "accent", "accent2", "on-accent"]) assert.ok(keys.includes(k), k);
 });

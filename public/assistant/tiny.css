@@ -65,3 +65,12 @@
   .tiny-card { width: 100%; height: 72vh; border-radius: 18px 18px 0 0; border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tiny-launch, .tiny-card { transition: none; animation: none; } }
+
+/* ⭐ draft D197 Wave 2 #20 · M2 (draft 47m, agent's pick — owner may reverse: the doc's least-loss option, the bubble kept
+   and restyled rather than moved into a side panel) · TINY IN THE PLATE: the bubble a perfect circle with a 1.5 px ink edge
+   and a hard ink shadow; the card a plate card. Only while the plate theme is on. */
+:root[data-theme="plate-light"] .tiny-launch { border: var(--pl-border); box-shadow: var(--rest); }
+:root[data-theme="plate-light"] .tiny-launch:hover, :root[data-theme="plate-light"] .tiny-launch:focus-visible { box-shadow: var(--hover); }
+:root[data-theme="plate-light"] .tiny-card { border: var(--pl-border); box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .tiny-head { border-bottom: var(--pl-border); }
+:root[data-theme="plate-light"] .tiny-btn { border: var(--pl-border); }
