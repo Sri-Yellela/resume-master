@@ -37,3 +37,20 @@
 /* draft 46z: the card's figures — stated, quieter than the line */
 .atsc-facts { font-size: 12px; color: var(--body); overflow-wrap: anywhere; }
 p.atsc-facts { margin: -6px 0 4px; font-size: 13px; }
+
+/* ⭐ draft D197 Wave 2 #20 · M5 (draft 47o) · THE ATS CARD AS DRAFT'S FitCard — only while the plate theme is on. The same
+   reading as client/src/plate/FitCard.jsx: a plate card (1.5 px ink edge, region VI's hard shadow), the number in the serif,
+   mono uppercase row labels, each part's bar an ink-edged 12 px strip, the gain under a ruled line, the fields plate inputs.
+   Markup and behaviour unchanged (public/ats-panel.js); the bands keep their colours (the number is painted by its band). */
+:root[data-theme="plate-light"] .ats-f { font-family: var(--pl-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; }
+:root[data-theme="plate-light"] .ats-f input, :root[data-theme="plate-light"] .ats-f textarea {
+  font-family: var(--font); text-transform: none; letter-spacing: 0; font-weight: 400; background: var(--card); border: var(--pl-border); border-radius: 10px; }
+:root[data-theme="plate-light"] .atsc { background: var(--card); border: var(--pl-border); border-radius: 14px; box-shadow: 5px 5px 0 var(--pl-r6); padding: 14px 16px 16px; }
+:root[data-theme="plate-light"] .ats-num { font-family: var(--serif); font-weight: 400; }
+:root[data-theme="plate-light"] .ats-num.sm { font-family: var(--pl-mono); font-weight: 700; }
+:root[data-theme="plate-light"] .atsc-row > :first-child { font-family: var(--pl-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+:root[data-theme="plate-light"] .ctx-bar { height: 12px; border: var(--pl-border); border-radius: 3px; background: var(--card); box-sizing: border-box; }
+:root[data-theme="plate-light"] .ctx-bar i { height: 100%; }
+:root[data-theme="plate-light"] .atsc-gain, :root[data-theme="plate-light"] .plaus { border-top: var(--pl-border); }
+:root[data-theme="plate-light"] .plaus-head, :root[data-theme="plate-light"] .ats-head { font-family: var(--pl-mono); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; }
+:root[data-theme="plate-light"] .ats-link { color: var(--accent2); font-weight: 700; }

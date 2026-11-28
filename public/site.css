@@ -258,3 +258,8 @@ table.ledger td, table.ledger th { padding: 6px 8px; border-top: 1px solid var(-
   #acct-signed-in #acct-email { display: none; }
 }
 @media (max-width: 520px) { .panel { padding: 14px; } iframe.preview { height: 420px; } .btn { padding: 7px 14px; } }
+/* ⭐ draft D197 #20 · M5 (draft 47o) · the home's hero plate — the isometric desk tile (region VI, public/img/desk-tile.svg,
+   ported from draft's approved 47l drawing); drawn only in the plate, framed as a plate card */
+.hero__art { display: none; }
+:root[data-theme="plate-light"] .hero__art { display: block; width: min(300px, 80%); height: auto; margin: 18px auto 0;
+  border: var(--pl-border); border-radius: 14px; box-shadow: var(--pl-s3-r6); }

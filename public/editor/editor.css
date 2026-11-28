@@ -171,3 +171,44 @@ button, select, input { font: inherit; color: inherit; }
 .ed-modes .ws-mode:hover { color: var(--ink); }
 html[data-shell] .bar { position: sticky; top: 0; width: 100%; max-width: none; margin: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); justify-content: flex-start; }
 html[data-shell] .menu, html[data-shell] .side { top: 70px; }
+
+/* ⭐ draft D197 Wave 2 #20 · M5 (draft 47o) · THE EDITOR IN THE PLATE — only while the plate theme is on, so Dusk and Plain
+   (and draft's embed, which sends its own tokens) draw as before. Tokens only (d157EditorColoursFromTheme): the tool bar, the
+   section menu, the side panel and the start card are plate boxes — a 1.5 px ink edge, a hard shadow, no glow; the selected
+   control is white with region VI's shadow; clay stays the one primary (the bar's CTA, Check, Download). The paper stays the
+   document's own white. The section numbers stay perfect circles (D60 allows them). */
+:root[data-theme="plate-light"] .bar { border: var(--pl-border); border-radius: 12px; box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .grp button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--pl-ink), var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .grp.cta button { border: var(--pl-border); border-radius: 10px; box-shadow: var(--rest); }
+:root[data-theme="plate-light"] .grp.cta button:hover { transform: translate(-1px, -1px); box-shadow: var(--hover); }
+:root[data-theme="plate-light"] .grp.cta button:active { transform: translate(2px, 2px); box-shadow: var(--press); }
+:root[data-theme="plate-light"] .sep { background: var(--pl-ink); opacity: .25; }
+:root[data-theme="plate-light"] .menu, :root[data-theme="plate-light"] .start { border: var(--pl-border); border-radius: 14px; box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .eb, :root[data-theme="plate-light"] .menu h3 {
+  font-family: var(--pl-mono); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: 11px; color: var(--muted); }
+:root[data-theme="plate-light"] .si { border-radius: 10px; border: 1.5px solid transparent; }
+:root[data-theme="plate-light"] .si.on { background: var(--card); border-color: var(--pl-ink); box-shadow: var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .si.over { box-shadow: inset 0 3px 0 var(--pl-r6); }
+:root[data-theme="plate-light"] .num { background: var(--card); border: var(--pl-border); }
+:root[data-theme="plate-light"] .si.on .num { background: var(--pl-ink); color: var(--card); box-shadow: none; }
+:root[data-theme="plate-light"] .add summary { color: var(--accent2); }
+:root[data-theme="plate-light"] .add__list button { border-radius: 8px; }
+:root[data-theme="plate-light"] .btnlike { border: var(--pl-border); border-radius: 10px; background: var(--card); box-shadow: var(--rest); }
+:root[data-theme="plate-light"] .btnlike:hover { transform: translate(-1px, -1px); box-shadow: var(--hover); background: var(--card); }
+:root[data-theme="plate-light"] .btnlike:active { transform: translate(2px, 2px); box-shadow: var(--press); }
+:root[data-theme="plate-light"] .btnlike.cta { background: var(--accent); color: var(--on-accent); }
+:root[data-theme="plate-light"] .paper { border-radius: 2px; border: var(--pl-border); box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .side { border: var(--pl-border); border-radius: 14px; box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .side__tab[aria-selected="true"] { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--pl-ink), var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .side__set, :root[data-theme="plate-light"] .side .ws-b, :root[data-theme="plate-light"] .ed-top .ws-b {
+  border: var(--pl-border); background: var(--card); border-radius: 10px; box-shadow: var(--rest); }
+:root[data-theme="plate-light"] .side .ws-b:hover:not(:disabled), :root[data-theme="plate-light"] .ed-top .ws-b:hover {
+  transform: translate(-1px, -1px); box-shadow: var(--hover); border-color: var(--pl-ink); color: var(--ink); }
+:root[data-theme="plate-light"] .side .ws-b.ws-p { background: var(--accent); color: var(--on-accent); border-color: var(--pl-ink); }
+:root[data-theme="plate-light"] .side .ws-b:disabled { border-style: dashed; box-shadow: none; opacity: 1; color: var(--muted); }
+:root[data-theme="plate-light"] .paste__t { border: var(--pl-border); background: var(--card); border-radius: 10px; }
+:root[data-theme="plate-light"] .ed-top { border-bottom: var(--pl-border); background: var(--card); }
+:root[data-theme="plate-light"] .ed-modes .ws-mode[aria-selected="true"] { border: var(--pl-border); border-bottom: 0; box-shadow: var(--pl-s3-r6); }
+:root[data-theme="plate-light"] .ed-top .ws-menu { border: var(--pl-border); box-shadow: var(--shadow-lg); }
+:root[data-theme="plate-light"] .grp label.color input::-webkit-color-swatch { border: 1px solid var(--pl-ink); }
+html[data-shell]:root[data-theme="plate-light"] .bar { border-width: 0 0 1.5px; border-radius: 0; box-shadow: none; }
