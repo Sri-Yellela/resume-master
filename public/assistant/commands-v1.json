@@ -145,8 +145,8 @@
       "patterns": ["(do|does) (this|the|that) (company|employer) sponsor[ (visas|h-1b|h1b|h-1b visas|h1b visas)]", "(does|do) (it|they) sponsor[ (visas|h-1b|h1b|h-1b visas|h1b visas)]", "does {company} sponsor[ (visas|h-1b|h1b|h-1b visas|h1b visas)]"],
       "examples": [{ "say": "does Kestrel sponsor?", "args": { "company": "Kestrel" } }, { "say": "does this company sponsor", "args": {} }, { "say": "does it sponsor visas?", "args": {} }] },
     { "intent": "my_skills", "site": "draft", "tier": "T2", "calls": "mySkills",
-      "patterns": ["what skills have i (proven|proved|got|added)", "(show|list) my skills", "what are my skills"],
-      "examples": [{ "say": "what skills have I proven?", "args": {} }] },
+      "patterns": ["what skills have i (got|added)", "(show|list) my skills", "what are my skills"],
+      "examples": [{ "say": "what skills have I added?", "args": {} }] },
 
     { "intent": "write_new", "site": "both", "tier": "T3", "calls": "t3",
       "patterns": ["(rewrite|reword|rephrase|improve the wording of|polish) {text}", "(write|draft)[ me] (a|an|my) {text}", "draft my answer to {text}", "why am i a good fit[ for (this|the) job]", "explain {text}", "(summarise|summarize) {text}"],
